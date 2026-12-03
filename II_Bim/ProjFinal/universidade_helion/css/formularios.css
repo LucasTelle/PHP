@@ -1,0 +1,129 @@
+/* =====================================================================
+   css/formularios.css
+   Formulários da área pública (ingresso, login) e do painel
+   (cadastrar e editar). Depende das variáveis de estilo.css.
+
+   Estrutura recomendada:
+   <form class="formulario" method="post">
+     <div class="campo [campo-erro]">
+       <label class="obrigatorio" for="nome">Nome</label>
+       <input type="text" id="nome" name="nome">
+       <p class="ajuda">Texto de apoio opcional.</p>
+       <p class="mensagem-campo">Erro deste campo (opcional).</p>
+     </div>
+     <div class="formulario-acoes"> ...botões... </div>
+   </form>
+   ===================================================================== */
+
+.formulario {
+  position: relative;
+  max-width: 46rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+/* Filete dourado no topo, igual ao da .moldura */
+.formulario::before {
+  content: "";
+  position: absolute;
+  inset: 0 1.5rem auto 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+}
+.formulario-largo { max-width: none; }
+.formulario-centro { margin-inline: auto; }
+.formulario-login { max-width: 26rem; margin-inline: auto; }
+.formulario h2 { margin-bottom: 1.25rem; }
+
+.campo { margin-bottom: 1.25rem; }
+
+/* Duas ou mais colunas que se empilham no celular */
+.linha-campos {
+  display: grid;
+  gap: 0 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--noite);
+}
+.formulario label.obrigatorio::after { content: " *"; color: var(--erro); }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--obsidiana);
+  background: #fff;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio-controle);
+  transition: border-color 0.15s;
+}
+textarea { min-height: 7rem; resize: vertical; }
+
+/* Seta própria no select, em dourado escuro */
+select:not([multiple]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237A5A12' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 12px 8px;
+}
+
+input:hover, select:hover, textarea:hover { border-color: var(--ouro); }
+input:focus, select:focus, textarea:focus { border-color: var(--ouro-escuro); }
+
+input:disabled, input[readonly], select:disabled, textarea:disabled {
+  color: var(--pedra);
+  background: var(--marfim-2);
+  cursor: not-allowed;
+}
+
+/* Campo com erro de validação */
+.campo-erro input,
+.campo-erro select,
+.campo-erro textarea { border-color: var(--erro); background-color: #FDF6F6; }
+.mensagem-campo { margin: 0.3rem 0 0; font-size: 0.875rem; font-weight: 600; color: var(--erro); }
+.ajuda { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--pedra); }
+
+/* Radio e checkbox */
+.opcoes { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.formulario .opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 400;
+}
+.opcao input { width: 1.1rem; height: 1.1rem; accent-color: var(--ouro-escuro); }
+
+fieldset {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1.1rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+}
+legend { padding: 0 0.5rem; font-family: var(--fonte-titulo); color: var(--noite); }
+
+/* Botões do final do formulário */
+.formulario-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+}

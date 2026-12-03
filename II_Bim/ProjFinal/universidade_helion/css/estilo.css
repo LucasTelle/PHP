@@ -1,0 +1,635 @@
+/* =====================================================================
+   css/estilo.css
+   Universidade Solar de Hélion: identidade visual, base e componentes
+   compartilhados (área pública e painel).
+
+   Ordem de carregamento nas páginas:
+   estilo.css  ->  formularios.css  ->  painel.css (só no painel)
+
+   Fontes (Google Fonts), carregadas no <head> do header.php:
+   Marcellus (títulos) e Figtree (textos). Se não carregarem, entram as
+   alternativas (Georgia e fontes do sistema).
+
+   Princípio: o dourado é raro e fino. Aparece em filetes, no botão
+   principal e no sol do herói; o resto é marfim, azul-noite e espaço.
+   ===================================================================== */
+
+/* ---------- 1. Paleta e tokens ---------- */
+:root {
+  /* Dourado champanhe: poder e autoridade, sem brilho excessivo */
+  --ouro: #B8933F;
+  --ouro-claro: #D9BE7C;
+  --ouro-escuro: #7A5A12;      /* dourado para TEXTO sobre fundo claro */
+  --ouro-fio: rgba(184, 147, 63, 0.45);
+  /* Âmbar: luz, usado com parcimônia (foco e brilho do sol) */
+  --ambar: #E8A33D;
+  /* Marfim: pureza e conhecimento */
+  --marfim: #FAF6EC;
+  --marfim-2: #F1EBDC;
+  --papel: #FFFEFA;            /* fundo de cards e formulários */
+  /* Azul-noite: cosmos */
+  --noite: #0B1330;
+  --noite-2: #141E42;
+  /* Obsidiana: contraste */
+  --obsidiana: #14110E;
+
+  --pedra: #5E594D;            /* texto secundário */
+  --linha: #E2D9C2;            /* filetes decorativos */
+  --linha-forte: #8F8567;      /* bordas de campos (contraste 3:1) */
+
+  /* Feedback */
+  --sucesso: #2C6B3C;
+  --erro: #9A2B2B;
+  --aviso: #8A5A00;
+  --info: #244E8A;
+
+  /* Tipografia */
+  --fonte-titulo: "Marcellus", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Formas: o arredondamento varia conforme a função do elemento */
+  --raio-card: 14px;
+  --raio-controle: 8px;
+  --largura-max: 70rem;
+
+  /* Sombra quente e discreta */
+  --sombra-suave: 0 1px 2px rgba(58, 44, 10, 0.05), 0 14px 32px -18px rgba(58, 44, 10, 0.25);
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--obsidiana);
+  background: var(--marfim);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--ouro-escuro); text-underline-offset: 0.2em; }
+a:hover { color: var(--obsidiana); }
+
+:focus-visible {
+  outline: 2px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+/* A Marcellus tem um único peso: não use negrito nos títulos */
+h1, h2, h3, h4 {
+  margin: 0 0 0.6em;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--noite);
+}
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+
+p { margin: 0 0 1em; max-width: 68ch; }
+
+.container {
+  width: min(100% - 2rem, var(--largura-max));
+  margin-inline: auto;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.texto-centro { text-align: center; }
+.texto-centro p { margin-inline: auto; }
+
+/* Link "Pular para o conteúdo": só aparece quando recebe foco pelo teclado */
+.pular-conteudo {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  color: var(--obsidiana);
+  text-decoration: none;
+  background: var(--ouro-claro);
+  border-radius: var(--raio-controle);
+  transition: top 0.15s;
+}
+.pular-conteudo:focus { top: 1rem; color: var(--obsidiana); }
+
+/* ---------- 3. Cabeçalho e menu públicos ---------- */
+.cabecalho {
+  background: var(--noite);
+  border-bottom: 1px solid rgba(217, 190, 124, 0.28);
+  color: var(--marfim);
+}
+.cabecalho .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  line-height: 1.15;
+  color: var(--marfim);
+  text-decoration: none;
+}
+.marca:hover { color: var(--ouro-claro); }
+
+/* Disco solar em CSS (pode ser trocado por uma imagem em img/) */
+.marca-sol {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #F6E4B0 0, var(--ouro-claro) 38%, var(--ouro) 72%, #8B6A22 100%);
+  box-shadow: 0 0 0 3px rgba(217, 190, 124, 0.18), 0 0 18px rgba(232, 163, 61, 0.35);
+}
+
+.menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+/* :not(.btn) permite usar botões dentro do menu sem herdar o estilo dos links */
+.menu a:not(.btn) {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  color: rgba(250, 246, 236, 0.82);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.menu a:not(.btn):hover { color: var(--ouro-claro); }
+.menu a.ativo, .menu a[aria-current="page"] {
+  color: var(--marfim);
+  border-bottom-color: var(--ouro-claro);
+}
+
+/* ---------- 4. Herói: o sol nasce (única animação do site) ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.5rem, 9vw, 6rem) 0 clamp(9rem, 20vw, 14rem);
+  background: linear-gradient(180deg, var(--noite) 0%, #101A3F 65%, #1A2350 100%);
+  color: var(--marfim);
+  text-align: center;
+}
+.hero h1 { color: var(--marfim); margin-bottom: 0.35em; }
+.hero-slogan {
+  margin: 0 auto 1.25rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  color: var(--ouro-claro);
+}
+.hero p { margin-inline: auto; color: rgba(250, 246, 236, 0.88); }
+.hero p:not(.hero-slogan) { font-size: clamp(1.05rem, 1.6vw, 1.15rem); }
+.hero .hero-slogan { color: var(--ouro-claro); }
+
+/* Grupo de botões genérico (alinhado à esquerda): <div class="grupo-botoes"> ... </div> */
+.grupo-botoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+/* Grupo de botões do herói: <div class="hero-acoes"> ...botões... </div> */
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* O centro do sol fica na linha do horizonte (base do herói) */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: min(110vw, 60rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+}
+/* Sol: disco dourado com realce no centro (como o logotipo) e halo quente.
+   O halo usa laranja mais saturado e vários pontos de parada para não
+   "sujar" o azul-noite com tons acastanhados. */
+.hero::before {
+  background: radial-gradient(closest-side,
+    #FFF1C4 0,
+    #F9DC8A 14%,
+    #F3C664 24%,
+    rgba(240, 150, 50, 0.5) 24.1%,
+    rgba(232, 126, 48, 0.3) 34%,
+    rgba(222, 110, 52, 0.14) 50%,
+    rgba(214, 100, 56, 0.05) 70%,
+    rgba(214, 100, 56, 0) 100%);
+}
+/* Anéis finos, como um disco solar gravado em pedra */
+.hero::after {
+  background: repeating-radial-gradient(closest-side,
+    transparent 0 2.6rem,
+    rgba(217, 190, 124, 0.2) 2.6rem calc(2.6rem + 1px));
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before, .hero::after { animation: nascer 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+}
+@keyframes nascer {
+  from { transform: translate(-50%, 100%); }
+  to   { transform: translate(-50%, 50%); }
+}
+
+/* ---------- 5. Seções ---------- */
+.secao { padding: clamp(3rem, 7vw, 5rem) 0; }
+
+.secao-escura {
+  --card-fundo: var(--noite-2);
+  --card-texto: var(--marfim);
+  --card-borda: rgba(217, 190, 124, 0.2);
+  --card-sombra: none;
+  background: var(--noite);
+  color: var(--marfim);
+}
+.secao-escura h2, .secao-escura h3 { color: var(--marfim); }
+.secao-escura a:not(.btn) { color: var(--ouro-claro); }
+.secao-escura a:not(.btn):hover { color: var(--marfim); }
+
+.secao-clara { background: var(--marfim-2); }
+
+/* Divisor: filete que se dissolve com um losango central
+   <div class="divisor" role="presentation"></div> */
+.divisor {
+  position: relative;
+  height: 1rem;
+  max-width: 16rem;
+  margin: 0.75rem auto 2.25rem;
+  background:
+    linear-gradient(90deg, transparent, var(--ouro)) left center / calc(50% - 1rem) 1px no-repeat,
+    linear-gradient(90deg, var(--ouro), transparent) right center / calc(50% - 1rem) 1px no-repeat;
+}
+.divisor::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0.5rem; height: 0.5rem;
+  background: var(--ouro);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ---------- 6. Cards e molduras ---------- */
+.grade {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.card {
+  padding: 1.9rem 1.75rem;
+  background: var(--card-fundo, var(--papel));
+  color: var(--card-texto, var(--obsidiana));
+  border: 1px solid var(--card-borda, var(--linha));
+  border-radius: var(--raio-card);
+  box-shadow: var(--card-sombra, var(--sombra-suave));
+}
+/* Pequeno traço dourado no topo: a única ornamentação do card */
+.card::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  margin-bottom: 1.1rem;
+  background: var(--ouro);
+}
+.card h3 { margin-bottom: 0.35em; }
+.card p:last-child { margin-bottom: 0; }
+.card-meta { margin: 0 0 1rem; font-size: 0.9rem; opacity: 0.8; }
+.card-rodape { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--card-borda, var(--linha)); }
+
+/* Moldura para destaques (mensagem do Conselho, confirmações) */
+.moldura {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+.moldura::before {
+  content: "";
+  position: absolute;
+  inset: 0 1.5rem auto 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+}
+
+/* ---------- 7. Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  font: 600 0.95rem/1.2 var(--fonte-texto);
+  color: var(--noite);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio-controle);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--papel); border-color: var(--ouro); color: var(--obsidiana); }
+
+/* Botão principal: o único elemento realmente dourado da interface */
+.btn-ouro {
+  color: var(--obsidiana);
+  background: linear-gradient(180deg, #E3CB8D, var(--ouro-claro) 45%, #C9A957);
+  border-color: var(--ouro);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 6px 16px -8px rgba(184, 147, 63, 0.7);
+}
+.btn-ouro:hover {
+  color: var(--obsidiana);
+  background: linear-gradient(180deg, #F0DDA4, #E3C879 55%, #D2B25E);
+  border-color: var(--ouro);
+}
+
+/* Botão de contorno claro, para fundos escuros */
+.btn-claro { color: var(--marfim); border-color: rgba(217, 190, 124, 0.55); }
+.btn-claro:hover { color: var(--marfim); background: rgba(217, 190, 124, 0.14); border-color: var(--ouro-claro); }
+
+.btn-perigo { color: #fff; background: var(--erro); border-color: var(--erro); }
+.btn-perigo:hover { color: #fff; background: #7F2020; border-color: #7F2020; }
+
+.btn-sm { padding: 0.35rem 0.85rem; font-size: 0.85rem; }
+/* Botão pequeno no menu: alvo de toque maior em telas estreitas */
+@media (max-width: 40rem) { .menu a.btn-sm { padding: 0.65rem 1.1rem; } }
+
+.btn[disabled], .btn.desativado {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- 8. Alertas (exibir_mensagem() e exibir_erros()) ---------- */
+.alerta {
+  margin: 1rem 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--info);
+  border-radius: var(--raio-controle);
+  color: var(--obsidiana);
+}
+.alerta ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.alerta-sucesso { background: #E9F3EC; border-color: #BBD9C2; border-left-color: var(--sucesso); color: #1B4429; }
+.alerta-erro    { background: #F9E9E9; border-color: #E8C3C3; border-left-color: var(--erro);    color: #6B1D1D; }
+.alerta-aviso   { background: #FBF1DA; border-color: #EBD6A0; border-left-color: var(--aviso);   color: #5E3D00; }
+
+/* ---------- 9. Selos de status ----------
+   Uso: <span class="selo selo-<?= e($status) ?>"><?= e(rotulo(...)) ?></span>
+   Os nomes das classes são os valores dos ENUMs do banco. */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--pedra);
+  background: var(--marfim-2);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+}
+.selo::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* positivo */
+.selo-aprovado, .selo-ativa, .selo-ativo, .selo-confirmada {
+  color: #1B4429; background: #E9F3EC; border-color: #BBD9C2;
+}
+/* em andamento */
+.selo-em_formacao, .selo-em_andamento, .selo-planejado {
+  color: #1A3B6E; background: #E8EFFA; border-color: #BCCDEA;
+}
+/* atenção */
+.selo-pendente, .selo-suspenso {
+  color: #6A4400; background: #FBF1DA; border-color: #EBD6A0;
+}
+/* negativo */
+.selo-cancelada {
+  color: #6B1D1D; background: #F9E9E9; border-color: #E8C3C3;
+}
+/* concluído */
+.selo-graduado, .selo-concluida {
+  color: var(--obsidiana); background: #F3E6BF; border-color: #DDC98B;
+}
+/* encerrado, inativa e inativo não precisam de regra: usam o estilo neutro do .selo */
+
+/* ---------- 10. Rodapé ---------- */
+.rodape {
+  padding: 2.5rem 0;
+  background: var(--obsidiana);
+  border-top: 1px solid rgba(217, 190, 124, 0.25);
+  color: rgba(250, 246, 236, 0.75);
+  text-align: center;
+  font-size: 0.9rem;
+}
+.rodape p { margin: 0 auto 0.4em; }
+.rodape-lema {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  color: var(--ouro-claro);
+}
+
+/* ---------- 11. Páginas internas públicas ---------- */
+
+/* Faixa de título das páginas internas (a home usa o .hero) */
+.pagina-topo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3rem, 7vw, 5rem) 0 clamp(2.5rem, 6vw, 4rem);
+  background: linear-gradient(180deg, var(--noite), #101A3F);
+  border-bottom: 1px solid rgba(217, 190, 124, 0.28);
+  color: var(--marfim);
+  text-align: center;
+}
+.pagina-topo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: min(100vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: radial-gradient(closest-side, rgba(240, 150, 50, 0.28), rgba(214, 100, 56, 0));
+}
+.pagina-topo h1 { margin-bottom: 0.3em; color: var(--marfim); }
+.pagina-topo .lead { margin-inline: auto; color: rgba(250, 246, 236, 0.85); }
+
+.lead { font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.55; }
+
+/* Duas colunas que se empilham no celular */
+.duas-colunas {
+  display: grid;
+  gap: 2rem 3.5rem;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+/* Grade de 3 por linha em telas largas: <div class="grade grade-3"> */
+.grade-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+
+/* Lista com losangos dourados */
+.lista-ornada { margin: 0 0 1em; padding: 0; list-style: none; }
+.lista-ornada li { position: relative; margin-bottom: 0.6rem; padding-left: 1.5rem; }
+.lista-ornada li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.7em;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--ouro);
+  transform: rotate(45deg);
+}
+
+/* Ficha de dados (rótulo + valor) */
+.ficha {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.ficha dt { color: var(--pedra); }
+.ficha dd { margin: 0; }
+
+/* Valores e estruturas: itens sem caixa, separados por um filete */
+.valores {
+  display: grid;
+  gap: 1.75rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+}
+.valores > div { padding-top: 1rem; border-top: 1px solid var(--ouro-fio); }
+.valores h3 { margin-bottom: 0.3em; font-size: 1.2rem; }
+.valores p { margin: 0; font-size: 0.95rem; }
+
+/* Linha do tempo */
+.linha-tempo { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--ouro-fio); }
+.linha-tempo li { position: relative; padding: 0 0 1.75rem 1.75rem; }
+.linha-tempo li:last-child { padding-bottom: 0; }
+.linha-tempo li::before {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  top: 0.55rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ouro);
+}
+.linha-tempo strong { font-family: var(--fonte-titulo); font-size: 1.15rem; font-weight: 400; color: var(--noite); }
+.linha-tempo small { display: block; color: var(--pedra); }
+.linha-tempo p { margin: 0.3rem 0 0; font-size: 0.95rem; }
+
+/* Passos numerados */
+.passos { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: 1.5rem; }
+.passos li { position: relative; padding-left: 3.6rem; counter-increment: passo; }
+.passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  color: var(--ouro-escuro);
+  background: var(--papel);
+  border: 1px solid var(--ouro);
+  border-radius: 50%;
+}
+.passos h3 { margin: 0 0 0.2em; font-size: 1.2rem; }
+.passos p { margin: 0; }
+
+/* Etiquetas (ex.: saberes de um docente) */
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  padding: 0.1rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--noite);
+  background: var(--marfim-2);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+}
+.card h4 { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
+
+/* Bloco de uma Ordem Solar (página ordens.php) */
+.ordem {
+  display: grid;
+  gap: 1.5rem 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+  scroll-margin-top: 1.5rem;
+}
+.ordem + .ordem { margin-top: 1.5rem; }
+@media (min-width: 56rem) { .ordem { grid-template-columns: 1fr 1.1fr; } }
+.ordem h2 { margin-bottom: 0.15em; font-size: 1.7rem; }
+.ordem h3 { margin-bottom: 0.6rem; font-size: 1.1rem; }
+.ordem .ficha { margin-top: 1.25rem; }
+
+.saberes { margin: 0; padding: 0; list-style: none; }
+.saberes li { padding: 0.7rem 0; border-bottom: 1px solid var(--linha); }
+.saberes li:first-child { padding-top: 0; }
+.saberes li:last-child { padding-bottom: 0; border-bottom: 0; }
+.saberes small { display: block; color: var(--pedra); }
+
+/* ---------- 12. Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

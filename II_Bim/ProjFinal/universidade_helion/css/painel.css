@@ -1,0 +1,395 @@
+/* =====================================================================
+   css/painel.css
+   Portal Divino (área administrativa): prioriza organização e leitura.
+   Depende de estilo.css e formularios.css.
+
+   Estrutura das páginas do painel:
+   <body class="painel">
+     <div class="painel-layout">
+       <aside class="painel-lateral"> ...menu... </aside>
+       <main class="painel-conteudo">
+         <header class="painel-topo"> ...título e ações... </header>
+         ...
+       </main>
+     </div>
+   </body>
+   ===================================================================== */
+
+/* ---------- Layout ---------- */
+.painel-layout {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.painel-lateral {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.5rem 0.75rem;
+  background: var(--noite);
+  border-right: 1px solid rgba(217, 190, 124, 0.2);
+  color: var(--marfim);
+}
+.painel-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+  padding: 0 0.5rem 1.25rem;
+  border-bottom: 1px solid rgba(217, 190, 124, 0.2);
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: var(--marfim);
+  text-decoration: none;
+}
+.painel-marca:hover { color: var(--ouro-claro); }
+
+.painel-usuario {
+  margin: 0 0 1rem;
+  padding: 0 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(250, 246, 236, 0.7);
+}
+.painel-usuario strong { font-weight: 600; color: var(--marfim); }
+
+.painel-menu { margin: 0; padding: 0; list-style: none; }
+.painel-menu a {
+  display: block;
+  margin-bottom: 2px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  color: rgba(250, 246, 236, 0.78);
+  text-decoration: none;
+  border-radius: var(--raio-controle);
+}
+.painel-menu a:hover { background: rgba(255, 255, 255, 0.06); color: var(--marfim); }
+.painel-menu a.ativo, .painel-menu a[aria-current="page"] {
+  background: rgba(217, 190, 124, 0.12);
+  color: var(--ouro-claro);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--ouro-claro);
+}
+.painel-menu .menu-sair { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(217, 190, 124, 0.2); }
+
+.painel-conteudo { padding: 2.25rem clamp(1rem, 3vw, 2.75rem) 3.5rem; }
+
+.painel-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--linha);
+}
+.painel-topo h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.painel-topo p { margin: 0.25rem 0 0; color: var(--pedra); }
+
+/* ---------- Contadores da visão geral ---------- */
+.contadores {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  margin-bottom: 2rem;
+}
+.contador {
+  padding: 1.25rem 1.35rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+.contador::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: 0.9rem;
+  background: var(--ouro);
+}
+.contador-valor {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: var(--noite);
+}
+.contador-rotulo { color: var(--pedra); font-size: 0.9rem; }
+
+/* ---------- Barra de pesquisa, filtros e ordenação ---------- */
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+.barra-filtros .campo { flex: 1 1 11rem; margin: 0; }
+.barra-filtros .campo-busca { flex: 2 1 16rem; }
+.barra-filtros label { display: block; margin-bottom: 0.25rem; font-size: 0.85rem; font-weight: 600; color: var(--noite); }
+
+.texto-suave { color: var(--pedra); font-size: 0.85rem; }
+.barra-filtros .botoes { display: flex; gap: 0.5rem; }
+
+/* ---------- Tabela ---------- */
+.resumo-lista { margin: 0 0 0.75rem; color: var(--pedra); font-size: 0.9rem; }
+
+.tabela-envoltorio {
+  overflow-x: auto;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th {
+  padding: 0.9rem 1.1rem;
+  font-family: var(--fonte-titulo);
+  font-size: 0.98rem;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--noite);
+  background: #F6F0E1;
+  border-bottom: 1px solid var(--ouro-fio);
+}
+.tabela td {
+  padding: 0.8rem 1.1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #F0E9D6;
+}
+.tabela tbody tr:hover { background: #FBF7EB; }
+.tabela tbody tr:last-child td { border-bottom: 0; }
+.tabela .acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+.tabela .coluna-id { width: 1%; color: var(--pedra); }
+
+/* Link de cabeçalho ordenável (opcional) */
+.tabela th a { color: inherit; text-decoration: none; }
+.tabela th a:hover { text-decoration: underline; text-decoration-color: var(--ouro); }
+
+/* ---------- Paginação ---------- */
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.paginacao a, .paginacao span {
+  display: block;
+  min-width: 2.4rem;
+  padding: 0.4rem 0.75rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--noite);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-controle);
+}
+.paginacao a:hover { border-color: var(--ouro); color: var(--obsidiana); }
+.paginacao .atual {
+  font-weight: 600;
+  color: var(--marfim);
+  background: var(--noite);
+  border-color: var(--noite);
+}
+.paginacao .desativado { opacity: 0.45; }
+
+/* ---------- Estado vazio e confirmação de exclusão ---------- */
+.vazio {
+  padding: 2.75rem 1rem;
+  text-align: center;
+  background: var(--papel);
+  border: 1px dashed var(--ouro-fio);
+  border-radius: var(--raio-card);
+}
+.vazio p { margin-inline: auto; color: var(--pedra); }
+
+.confirmacao { max-width: 34rem; margin: 2rem auto; text-align: center; }
+.confirmacao .formulario-acoes { justify-content: center; border-top: 0; }
+.confirmacao dl { margin: 1rem 0; text-align: left; }
+.confirmacao dt { font-weight: 600; color: var(--noite); }
+.confirmacao dd { margin: 0 0 0.6rem; }
+
+/* Lista de detalhes de um registro (consulta individual) */
+.detalhes { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
+.detalhes dt { font-weight: 600; color: var(--noite); }
+.detalhes dd { margin: 0; }
+
+/* ---------- Telas estreitas: o menu lateral vira uma faixa no topo ---------- */
+@media (max-width: 56rem) {
+  .painel-layout { grid-template-columns: 1fr; }
+  .painel-lateral {
+    position: static;
+    height: auto;
+    padding: 0.9rem 0.75rem 0.5rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(217, 190, 124, 0.2);
+  }
+  .painel-marca { margin-bottom: 0.25rem; padding-bottom: 0.75rem; border-bottom: 0; }
+  .painel-menu { display: flex; gap: 0.25rem; overflow-x: auto; padding-bottom: 0.4rem; }
+  .painel-menu a { margin: 0; white-space: nowrap; padding: 0.55rem 0.85rem; }
+  .painel-menu .menu-sair { margin: 0; padding: 0; border-top: 0; }
+}
+
+
+/* ---------- Classes da Visão Geral (painel/index.php) ---------- */
+.painel-subtitulo { margin: 2.25rem 0 1rem; font-size: 1.35rem; }
+
+.destaque-painel {
+  margin-bottom: 1.5rem;
+  padding: 1.1rem 1.35rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--ouro);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+.destaque-painel h2 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.destaque-painel p { margin: 0; color: var(--pedra); }
+
+/* Barra fina de ocupação dentro da tabela */
+.ocupacao {
+  display: block;
+  max-width: 14rem;
+  height: 0.4rem;
+  margin-top: 0.4rem;
+  overflow: hidden;
+  background: var(--marfim-2);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+}
+.ocupacao > span { display: block; width: var(--p, 0%); height: 100%; background: var(--ouro); }
+
+/* =====================================================================
+   DASHBOARD (painel/dashboard.php)
+   Gráficos feitos só com HTML, CSS e SVG. A cor de cada situação vem das
+   variáveis --c-* (escuras o bastante para contrastar com o fundo do card)
+   e é aplicada pela classe .cor-<situação>, que serve tanto para o
+   preenchimento de barras e amostras (background) quanto para as fatias
+   da rosca (stroke).
+   ===================================================================== */
+.dash {
+  --ouro-grafico: #9C7A2A;
+  --c-em_formacao: #244E8A;
+  --c-aprovado: #2C6B3C;
+  --c-suspenso: #C05A1F;
+  --c-graduado: #9C7A2A;
+  --c-pendente: #C05A1F;
+  --c-confirmada: #2C6B3C;
+  --c-em_andamento: #244E8A;
+  --c-concluida: #9C7A2A;
+  --c-cancelada: #9A2B2B;
+}
+
+.dash-grade {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+.dash-grade-largo { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); align-items: start; margin-bottom: 0.5rem; }
+/* Seis indicadores: cabem numa linha só em telas largas */
+.dash .contadores { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+
+.dash-card {
+  min-width: 0;
+  padding: 1.25rem 1.35rem 1.4rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+.dash-card h3, .dash-card .dash-titulo { margin: 0 0 0.15rem; font-size: 1.15rem; }
+.dash-card > .texto-suave { margin: 0 0 1.1rem; }
+
+.contador-detalhe { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--pedra); }
+
+/* Cores por situação */
+.cor-em_formacao  { background: var(--c-em_formacao);  stroke: var(--c-em_formacao); }
+.cor-aprovado     { background: var(--c-aprovado);     stroke: var(--c-aprovado); }
+.cor-suspenso     { background: var(--c-suspenso);     stroke: var(--c-suspenso); }
+.cor-graduado     { background: var(--c-graduado);     stroke: var(--c-graduado); }
+.cor-pendente     { background: var(--c-pendente);     stroke: var(--c-pendente); }
+.cor-confirmada   { background: var(--c-confirmada);   stroke: var(--c-confirmada); }
+.cor-em_andamento { background: var(--c-em_andamento); stroke: var(--c-em_andamento); }
+.cor-concluida    { background: var(--c-concluida);    stroke: var(--c-concluida); }
+.cor-cancelada    { background: var(--c-cancelada);    stroke: var(--c-cancelada); }
+
+/* ---------- Barras horizontais ---------- */
+.barras { display: grid; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.barra-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+  font-size: 0.92rem;
+}
+.barra-rotulo { color: var(--obsidiana); }
+.barra-rotulo .selo { margin-left: 0.35rem; padding-inline: 0.55rem; font-size: 0.72rem; }
+.barra-valor { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--noite); }
+.barra-trilho {
+  display: block;
+  grid-column: 1 / -1;
+  height: 0.55rem;
+  overflow: hidden;
+  background: var(--marfim-2);
+  border-radius: 999px;
+}
+.barra-trilho-grossa { height: 0.8rem; margin-bottom: 0.6rem; }
+.barra-preenchimento {
+  display: block;
+  width: var(--p, 0%);
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ouro-grafico);
+}
+.preench-noite { background: var(--noite-2); }
+/* As classes .cor-* vêm antes no arquivo, então repetimos aqui para ganhar do fundo padrão */
+.barra-preenchimento.cor-em_formacao  { background: var(--c-em_formacao); }
+.barra-preenchimento.cor-aprovado     { background: var(--c-aprovado); }
+.barra-preenchimento.cor-suspenso     { background: var(--c-suspenso); }
+.barra-preenchimento.cor-graduado     { background: var(--c-graduado); }
+.barra-preenchimento.cor-pendente     { background: var(--c-pendente); }
+.barra-preenchimento.cor-confirmada   { background: var(--c-confirmada); }
+.barra-preenchimento.cor-em_andamento { background: var(--c-em_andamento); }
+.barra-preenchimento.cor-concluida    { background: var(--c-concluida); }
+.barra-preenchimento.cor-cancelada    { background: var(--c-cancelada); }
+
+/* ---------- Rosca ---------- */
+.rosca-bloco { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.rosca { flex: 0 0 auto; width: 9.5rem; height: 9.5rem; }
+.rosca circle { fill: none; stroke-width: 6; }
+.rosca .trilho { stroke: var(--marfim-2); }
+.rosca-total { font-family: var(--fonte-titulo); font-size: 8px; text-anchor: middle; fill: var(--noite); }
+.rosca-rotulo { font-family: var(--fonte-texto); font-size: 2.8px; text-anchor: middle; fill: var(--pedra); }
+
+.legenda { flex: 1 1 10rem; margin: 0; padding: 0; list-style: none; }
+.legenda li { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0; font-size: 0.92rem; }
+.legenda .amostra { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 3px; }
+.legenda-valor { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--noite); }
+.legenda-valor small { font-weight: 400; color: var(--pedra); }
+
+/* ---------- Ciclo ativo ---------- */
+.ciclo-nome { margin: 0 0 0.1rem; font-family: var(--fonte-titulo); font-size: 1.5rem; line-height: 1.25; color: var(--noite); }
+.ciclo-andamento { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin: 0; font-size: 0.92rem; color: var(--pedra); }
+.ciclo-andamento span:first-child { font-weight: 600; color: var(--noite); }
+.ciclo-proximo { margin: 1.1rem 0 0; padding-top: 0.9rem; font-size: 0.92rem; color: var(--pedra); border-top: 1px solid var(--linha); }
+
+/* ---------- Destaques ---------- */
+.destaques { display: grid; gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+.destaques li { padding: 0.1rem 0 0.1rem 0.9rem; border-left: 3px solid var(--ouro-fio); }
+.destaques .destaque-aviso { border-left-color: var(--aviso); }
+.destaque-rotulo { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ouro-escuro); }
+.destaque-aviso .destaque-rotulo { color: var(--aviso); }
